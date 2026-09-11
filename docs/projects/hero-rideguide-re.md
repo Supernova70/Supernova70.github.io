@@ -1,5 +1,6 @@
 ---
 title: Hero RideGuide BLE Reverse-Engineering
+badge: Reverse Engineering
 date: 2026-06-25
 tags: [bluetooth, ble, reverse-engineering, android, motorcycle]
 description: Reverse-engineering the Bluetooth Low Energy protocol the Hero RideGuide app uses to draw turn-by-turn navigation arrows on a Hero Xtreme 125R's instrument cluster — from HCI snoop captures to sending my own packets and watching the arrows appear.

@@ -35,6 +35,22 @@ const repo = computed<string | null>(() => {
   return r ?? null
 })
 
+const isGuide = computed(() => frontmatter.value.type === 'guide')
+
+const guideUpdated = computed<string | null>(() => {
+  const d = frontmatter.value.updated as Date | string | undefined
+  return d != null ? formatDate(d) : formattedDate.value
+})
+
+const tested = computed<string[]>(() => {
+  const value = frontmatter.value.tested
+  if (Array.isArray(value)) return value.map(String)
+  return value ? [String(value)] : []
+})
+
+const difficulty = computed(() => frontmatter.value.difficulty as string | undefined)
+const guideTime = computed(() => frontmatter.value.time as string | undefined)
+
 const hasAnything = computed(
   () => formattedDate.value !== null || tags.value.length > 0 || repo.value !== null
 )
@@ -51,7 +67,26 @@ const hasAnything = computed(
       target="_blank"
       rel="noopener noreferrer"
     >
-      View on GitHub ↗
+      View on GitHub
     </a>
   </div>
+
+  <dl v-if="isGuide" class="guide-facts" aria-label="Guide details">
+    <div v-if="guideUpdated">
+      <dt>Last verified</dt>
+      <dd>{{ guideUpdated }}</dd>
+    </div>
+    <div v-if="tested.length">
+      <dt>Tested on</dt>
+      <dd>{{ tested.join(' · ') }}</dd>
+    </div>
+    <div v-if="difficulty">
+      <dt>Difficulty</dt>
+      <dd>{{ difficulty }}</dd>
+    </div>
+    <div v-if="guideTime">
+      <dt>Time</dt>
+      <dd>{{ guideTime }}</dd>
+    </div>
+  </dl>
 </template>

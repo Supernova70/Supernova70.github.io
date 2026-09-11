@@ -1,109 +1,72 @@
 import { defineConfig } from 'vitepress'
+import { buildSidebar } from './sidebar.mts'
+
+const siteUrl = 'https://supernova70.github.io'
+
+function pageUrl(relativePath: string): string {
+  if (relativePath === 'index.md') return `${siteUrl}/`
+  if (relativePath.endsWith('/index.md')) {
+    return `${siteUrl}/${relativePath.replace(/index\.md$/, '')}`
+  }
+  return `${siteUrl}/${relativePath.replace(/\.md$/, '')}`
+}
 
 export default defineConfig({
   title: 'Supernova70',
-  description: 'Cybersecurity · Learning Reverse Engineering · CTFs',
+  description: 'Practical notes on reverse engineering, self-hosting, Linux, and security labs.',
   lang: 'en-US',
-
-  // Served from the ROOT ('/') — correct for a custom domain (yourdomain.com/)
-  // or a GitHub user site repo (`<username>.github.io`).
-  // ONLY change back to '/portfolio/' if you deploy to a GitHub Pages *project*
-  // page (username.github.io/portfolio/) without a custom domain.
   base: '/',
-
   cleanUrls: true,
   lastUpdated: true,
+  srcExclude: ['**/_*.md'],
+  sitemap: { hostname: siteUrl },
 
   head: [
     ['link', { rel: 'icon', href: '/logo.svg' }],
-    ['meta', { property: 'og:image', content: '/og.png' }],
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'Supernova70 RSS', href: '/rss.xml' }],
+    ['meta', { property: 'og:image', content: `${siteUrl}/og.png` }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: `${siteUrl}/og.png` }],
   ],
+
+  transformHead({ pageData }) {
+    const canonical = pageUrl(pageData.relativePath)
+    const title = pageData.relativePath === 'index.md'
+      ? 'Supernova70'
+      : pageData.title ? `${pageData.title} | Supernova70` : 'Supernova70'
+    const description = pageData.description || 'Practical notes on reverse engineering, self-hosting, Linux, and security labs.'
+    const isArticle = /^(blog|guides|projects|writeups)\//.test(pageData.relativePath)
+
+    return [
+      ['link', { rel: 'canonical', href: canonical }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:type', content: isArticle ? 'article' : 'website' }],
+      ['meta', { property: 'og:url', content: canonical }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+    ]
+  },
 
   themeConfig: {
     logo: '/logo.svg',
 
     nav: [
+      { text: 'Guides', link: '/guides/' },
       { text: 'Writeups', link: '/writeups/' },
-      { text: 'Blog',     link: '/blog/' },
       { text: 'Projects', link: '/projects/' },
-      { text: 'About',    link: '/about' },
+      { text: 'Blog', link: '/blog/' },
+      { text: 'About', link: '/about' },
     ],
 
-    // Sidebars: auto-grouped per section.
-    sidebar: {
-      '/writeups/': [
-        {
-          text: 'Labs',
-          items: [
-            {
-              text: 'HackTheBox',
-              link: '/writeups/htb',
-              collapsed: false,
-              items: [
-                { text: 'Appointment', link: '/writeups/htb-appointment' },
-                { text: 'Crocodile',   link: '/writeups/htb-crocodile' },
-                { text: 'Funnel',      link: '/writeups/htb-funnel' },
-                { text: 'Mongod',      link: '/writeups/htb-mongod' },
-                { text: 'Pennyworth',  link: '/writeups/htb-pennyworth' },
-                { text: 'Synced',      link: '/writeups/htb-synced' },
-                { text: 'Tactics',     link: '/writeups/htb-tactics' },
-              ],
-            },
-            {
-              text: 'TryHackMe',
-              link: '/writeups/thm',
-              collapsed: false,
-              items: [
-                { text: 'Lian Yu', link: '/writeups/thm-lian-yu' },
-              ],
-            },
-          ],
-        },
-        {
-          text: 'CTF',
-          items: [
-            { text: 'PicoCTF — Binary Exploitation', link: '/writeups/picoctf-binexp' },
-          ],
-        },
-        {
-          text: 'Reverse Engineering',
-          items: [
-            { text: 'Hero RideGuide BLE RE', link: '/writeups/hero-rideguide-ble' },
-          ],
-        },
-      ],
-      '/blog/': [
-        {
-          text: 'Blog',
-          items: [
-            { text: 'Making a Motorcycle Draw My Arrows', link: '/blog/reverse-engineering-ble' },
-          ],
-        },
-      ],
-      '/projects/': [
-        {
-          text: 'Projects',
-          items: [
-            { text: 'Hero RideGuide BLE RE',    link: '/projects/hero-rideguide-re' },
-            { text: 'PhishDetect Scanner',       link: '/projects/phishdetect' },
-          ],
-        },
-      ],
-    },
-
-    // Outline depth and label
+    sidebar: buildSidebar(),
     outline: { level: [2, 3], label: 'On this page' },
 
-    // Last-updated display
     lastUpdated: {
       text: 'Last updated',
-      formatOptions: {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      },
+      formatOptions: { dateStyle: 'medium' },
     },
 
-    // Prev/next labels on doc pages
     docFooter: {
       prev: '← Previous',
       next: 'Next →',
@@ -113,8 +76,6 @@ export default defineConfig({
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/Supernova70' },
-      // LinkedIn removed — old URL pointed to someone else's profile.
-      // Add back once you have your own: { icon: 'linkedin', link: 'https://www.linkedin.com/in/<you>/' },
     ],
 
     editLink: {
@@ -123,11 +84,10 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Security research & reverse engineering notes',
-      copyright: '© 2026 Supernova70',
+      message: 'Security research, self-hosting, and reverse engineering notes',
+      copyright: `© ${new Date().getFullYear()} Supernova70`,
     },
 
-    // Mark external links with an icon (default VitePress feature)
     externalLinkIcon: true,
   },
 })

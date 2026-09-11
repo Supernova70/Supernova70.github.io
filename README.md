@@ -1,6 +1,6 @@
 # supernova70.github.io
 
-My personal site — writeups, blog, and projects. Built with [VitePress](https://vitepress.dev).
+My personal site — practical guides, security writeups, blog posts, and projects. Built with [VitePress](https://vitepress.dev).
 
 ## Run locally
 
@@ -14,11 +14,18 @@ npm run dev      # http://localhost:5173
 All content lives in `docs/` as plain markdown:
 
 - Writeups → `docs/writeups/`
+- Guides → `docs/guides/`
 - Blog → `docs/blog/`
 - Projects → `docs/projects/`
 
-**To add a page:** create a `.md` file in the right folder, then add a `<Card>`
-linking to it inside that folder's `index.md`.
+**To add a page:** create a dated `.md` file in the right folder. Section listings,
+the homepage's latest entries, and section sidebars are generated from frontmatter.
+Set `draft: true` or `listing: false` when a page should not appear in listings.
+
+Reusable starting points live outside the published docs tree:
+
+- Guide → `templates/guide.md`
+- Lab writeup → `templates/lab.md`
 
 **Labs** live under `docs/writeups/`. Use filenames like `htb-<slug>.md`. Tags:
 platform (`htb`, `tryhackme`, …) and difficulty (`very-easy` | `easy` | `medium` | `hard`),

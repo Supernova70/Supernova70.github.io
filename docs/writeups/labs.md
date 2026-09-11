@@ -1,15 +1,13 @@
 ---
 title: Labs
-description: Hands-on lab writeups by platform (HTB first; THM later).
+description: Hands-on lab writeups by platform.
+listing: false
 outline: [2, 3]
 ---
 
 # Labs
 
-Choose a platform to browse lab writeups.
+Choose a platform:
 
-<Grid>
-  <Card title="HackTheBox" href="/writeups/htb">
-    Starting Point and beyond — credential exposure, misconfig, and service pivots.
-  </Card>
-</Grid>
+- [HackTheBox](/writeups/htb)
+- [TryHackMe](/writeups/thm)

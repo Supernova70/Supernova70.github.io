@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
+    "build": "vitepress build docs && node scripts/generate-feed.mjs",
     "preview": "vitepress preview docs"
   },
   "dependencies": {

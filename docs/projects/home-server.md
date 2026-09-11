@@ -1,5 +1,6 @@
 ---
 title: Self-Hosted Home Infrastructure Server
+badge: Homelab · Docker
 date: 2026-07-19
 tags: [homelab, self-hosting, docker, linux, networking]
 description: Turning a spare machine into a full home server — media automation with the Servarr stack, network-wide ad blocking with Pi-hole, photo backup, a Minecraft server, and a growing set of self-hosted security labs.

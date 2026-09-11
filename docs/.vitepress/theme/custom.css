@@ -24,22 +24,60 @@
 }
 
 /* ---- Hero ---- */
-.hero { text-align: center; padding: 72px 24px 40px; }
-.hero-logo { display: block; width: min(128px, 36vw); height: auto; margin: 0 auto 22px; }
+.hero { text-align: center; padding: 52px 24px 32px; }
+.hero-logo { display: block; width: min(112px, 30vw); height: auto; margin: 0 auto 18px; }
 .hero-title {
   font-size: clamp(40px, 8vw, 68px); font-weight: 800;
   letter-spacing: -0.03em; line-height: 1.05; margin: 0;
 }
 .hero-tagline {
-  margin: 14px 0 0; font-size: 18px; font-weight: 500;
+  max-width: 660px; margin: 14px auto 0; font-size: 18px; font-weight: 500;
   color: var(--vp-c-text-2);
+}
+
+/* ---- Landing sections ---- */
+.home-latest,
+.home-explore {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+.home-latest { padding-top: 20px; }
+.home-explore { padding-bottom: 64px; }
+.home-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+.home-section-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.home-section-heading > a {
+  flex: none;
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.home-section-heading > a:hover { text-decoration: underline; }
+.home-eyebrow {
+  margin: 0 0 4px;
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* ---- Landing card grid ---- */
 .home-grid {
   display: grid; gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  max-width: 1152px; margin: 0 auto; padding: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
 }
 .home-card {
   display: block; padding: 24px;
@@ -49,6 +87,11 @@
   text-decoration: none !important; color: inherit !important;
 }
 .home-card:hover { border-color: var(--vp-c-brand-1); transform: translateY(-2px); }
+.home-card:focus-visible {
+  outline: 3px solid var(--vp-c-brand-soft);
+  outline-offset: 3px;
+  border-color: var(--vp-c-brand-1);
+}
 .home-card-icon {
   display: inline-grid; place-items: center; width: 44px; height: 44px;
   margin-bottom: 14px; border-radius: 10px;
@@ -59,23 +102,66 @@
 
 /* ---- Listing item cards (Card.vue / Grid.vue) ---- */
 .vp-grid {
-  display: grid; gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 .vp-card {
-  display: block; height: 100%;
+  position: relative; min-width: 0; height: 100%;
   border: 1px solid var(--vp-c-divider); border-radius: var(--card-radius);
   background: var(--vp-c-bg-soft);
-  transition: border-color .25s; text-decoration: none !important; color: inherit !important;
+  transition: border-color .25s, transform .25s; color: inherit;
 }
-.vp-card:hover { border-color: var(--vp-c-brand-1); }
-.vp-card-inner { padding: 20px; }
+.vp-card:hover { border-color: var(--vp-c-brand-1); transform: translateY(-2px); }
+.vp-card:focus-within { border-color: var(--vp-c-brand-1); }
+.vp-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px;
+}
 .vp-card-title { margin: 0 0 8px; font-size: 16px; font-weight: 600; border: 0; }
-.vp-card-details { margin: 0; font-size: 14px; color: var(--vp-c-text-2); line-height: 1.5; }
+.vp-card-title-link { color: inherit !important; text-decoration: none !important; }
+.vp-card-title-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+}
+.vp-card-title-link:focus-visible { outline: none; }
+.vp-card-title-link:focus-visible::after {
+  outline: 3px solid var(--vp-c-brand-soft);
+  outline-offset: 3px;
+}
+.vp-card-details {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+.vp-grid-compact { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.content-list--projects {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.content-list--projects .vp-card-inner { min-height: 270px; }
+.content-list--projects .vp-card-title { min-height: 2.8em; }
+.content-list--projects .vp-card-details { -webkit-line-clamp: 3; }
+.content-group + .content-group { margin-top: 34px; }
+.content-empty {
+  padding: 22px;
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: var(--card-radius);
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
 
 /* badge (e.g. "Very Easy", "HTB") */
 .vp-card-badge {
   display: inline-block;
+  align-self: flex-start;
   margin-bottom: 8px;
   padding: 1px 8px;
   border-radius: 999px;
@@ -91,26 +177,54 @@
 /* footer strip inside a card (date + tags + repo link) */
 .vp-card-footer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-  padding-top: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 76px;
+  margin-top: auto;
+  padding-top: 16px;
   border-top: 1px solid var(--vp-c-divider);
 }
+.vp-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 .vp-card-date {
+  flex: none;
   font-size: 12px;
   color: var(--vp-c-text-3);
-  margin-right: 2px;
+}
+.vp-card-tags {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 .vp-card-repo {
-  margin-left: auto;
+  position: relative;
+  z-index: 2;
   font-size: 12px;
   font-weight: 600;
   color: var(--vp-c-brand-1);
   text-decoration: none;
 }
 .vp-card-repo:hover { text-decoration: underline; }
+
+/* Listing pages benefit from a wider editorial canvas than long-form articles. */
+@media (min-width: 1280px) {
+  .VPDoc.has-sidebar:has(.content-list) .content {
+    max-width: none;
+  }
+  .VPDoc.has-aside:has(.content-list) .content-container {
+    max-width: 1040px;
+  }
+  .VPDoc:has(.content-list) .aside {
+    display: none;
+  }
+}
 
 /* ============================================================
    PAGE META — date + tag pills (rendered by PageMeta.vue)
@@ -150,6 +264,36 @@
 .page-repo-btn:hover {
   background: color-mix(in srgb, var(--vp-c-brand-1) 22%, transparent);
   border-color: var(--vp-c-brand-1);
+}
+
+.guide-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px;
+  margin: -10px 0 32px;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-divider);
+}
+.guide-facts > div {
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--vp-c-bg-soft);
+}
+.guide-facts dt {
+  margin-bottom: 3px;
+  color: var(--vp-c-text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.guide-facts dd {
+  margin: 0;
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .tag-pill {
@@ -208,6 +352,17 @@
   font-weight: 600;
   color: var(--vp-c-text-2);
   margin-top: 1.5rem;
+}
+
+/* Listing-card headings are semantic h2s but should look like compact card titles. */
+.vp-doc .vp-card-title {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
 /* ============================================================
@@ -293,4 +448,27 @@
 /* Slightly more breathing room between sidebar groups */
 .VPSidebar .group + .group {
   margin-top: 12px;
+}
+
+@media (max-width: 767px) {
+  .hero { padding: 38px 20px 24px; }
+  .hero-logo { width: 92px; margin-bottom: 14px; }
+  .hero-title { font-size: clamp(36px, 11vw, 46px); }
+  .hero-tagline { font-size: 16px; line-height: 1.5; }
+  .home-latest,
+  .home-explore { padding: 24px; }
+  .home-explore { padding-bottom: 48px; }
+  .home-section-heading { align-items: start; }
+  .vp-grid-compact { grid-template-columns: 1fr; }
+  .vp-grid { grid-template-columns: 1fr; }
+  .content-list--projects .vp-card-inner { min-height: 0; }
+  .content-list--projects .vp-card-title { min-height: 0; }
+  .vp-card-footer { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card,
+  .vp-card { transition: border-color .15s; }
+  .home-card:hover,
+  .vp-card:hover { transform: none; }
 }

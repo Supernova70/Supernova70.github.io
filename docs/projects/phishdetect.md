@@ -1,5 +1,6 @@
 ---
 title: PhishDetect — URL Phishing Scanner
+badge: Python · ML
 date: 2026-05-10
 tags: [phishing, python, ml]
 description: A lightweight CLI tool that scores URLs for phishing likelihood using lexical features and a trained classifier.
