@@ -16,9 +16,8 @@ and build something better.
 I went in a complete beginner at Bluetooth protocol analysis. Here's the story, including
 the part where I got it confidently, completely wrong.
 
-> The full technical breakdown — every UUID, the packet format, the direction-character
-> table — lives on the [project page](/projects/hero-rideguide-re). This post is the
-> journey.
+> I turned this work into [RideX](/projects/hero-rideguide-re), an Android navigation and
+> ride-recording app. This post covers how I got the first arrow to appear.
 
 ## Step 1 — Capture the conversation
 
@@ -27,7 +26,7 @@ You can't reverse a protocol you can't see. Android has a hidden feature for exa
 every Bluetooth packet to a file.
 
 So I enabled it, connected RideGuide to the bike, and **rode my actual commute** — 22
-minutes through Vadodara traffic — so the app would emit a full menu of instructions: turns,
+minutes in traffic — so the app would emit a full menu of instructions: turns,
 U-turns, roundabouts, recalculations. Then I pulled the `.cfa` snoop logs off the phone.
 
 One ride = 8,095 Bluetooth packets to pull apart.
@@ -57,14 +56,15 @@ That correction changed everything: instead of low-level L2CAP socket programmin
 future app can use the plain Android `BluetoothGatt` API. No root, no drivers.
 
 ::: tip What the packets say
-The navigation instruction is literally a little text string:
+One later test used this navigation string:
 
 ```text
-1i00030106P28M000
+1U00500106P24M020
 ```
 
-`i` = go straight, `00030` = 3.0 km/h, `28` = heading in degrees. Change the `i` to `j` and
-it's a left turn. Once you see it, you can't unsee it.
+The cluster showed a U-turn, 500 m, and an ETA of 6:24 p.m. I had originally
+labeled the distance and time fields as speed and heading. The cluster display
+gave me the values I needed to correct the encoder in RideX.
 :::
 
 ## Step 4 — The moment it worked
@@ -91,6 +91,6 @@ as much as the payload. "Broken" and "working" were three bytes I wasn't suppose
 - **Being wrong early is cheap** if you keep capturing fresh data instead of defending the
   first theory.
 
-Next up is the actual point of all this: a Kotlin Android app that reads GPS, computes
-speed and heading, and streams the right packet to the cluster every ~800 ms — a nav app
-that isn't buggy. More on that build soon.
+I took that packet encoder into [RideX](/projects/hero-rideguide-re). It now sends turn
+cues from its own navigation screen or from Google Maps, and it can log a ride even
+when I already know the way.
