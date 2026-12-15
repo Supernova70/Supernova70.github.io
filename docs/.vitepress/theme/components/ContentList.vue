@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { data as content, type ContentItem } from '../../data/content.data'
 import Card from './Card.vue'
+import Grid from './Grid.vue'
 
 const props = withDefaults(defineProps<{
   section?: ContentItem['section']
@@ -31,7 +32,7 @@ const filtered = computed(() => {
 })
 
 const groups = computed(() => {
-  if (!props.grouped) return []
+  if (!props.grouped) return [{ title: '', items: filtered.value }]
 
   const definitions = [
     { title: 'Labs', match: (item: ContentItem) => item.tags.some(tag => ['htb', 'thm', 'tryhackme'].includes(tag)) },
@@ -40,7 +41,7 @@ const groups = computed(() => {
   ]
   const claimed = new Set<string>()
   const result = definitions.map((group) => {
-    const items = filtered.value.filter(item => group.match(item))
+    const items = filtered.value.filter(item => !claimed.has(item.url) && group.match(item))
     items.forEach(item => claimed.add(item.url))
     return { title: group.title, items }
   }).filter(group => group.items.length > 0)
@@ -79,18 +80,16 @@ function tagsFor(item: ContentItem): string[] {
     No entries yet. The first one is being prepared.
   </div>
 
-  <template v-else-if="grouped">
-    <section v-for="group in groups" :key="group.title" class="content-group">
-      <h2>{{ group.title }}</h2>
-      <div
-        class="vp-grid content-list"
-        :class="[`content-list--${section ?? 'all'}`, { 'vp-grid-compact': compact }]"
-      >
+  <template v-else>
+    <component v-for="group in groups" :is="grouped ? 'section' : 'div'" :key="group.title" class="content-group">
+      <h2 v-if="grouped" class="group-title">{{ group.title }} <span>{{ group.items.length }}</span></h2>
+      <Grid :class="{ 'content-list--compact': compact }">
         <Card
           v-for="item in group.items"
           :key="item.url"
           :title="item.title"
           :href="item.url"
+          :grouped="grouped"
           :badge="badgeFor(item)"
           :date="item.date"
           :tags="tagsFor(item)"
@@ -98,26 +97,7 @@ function tagsFor(item: ContentItem): string[] {
         >
           {{ item.description }}
         </Card>
-      </div>
-    </section>
+      </Grid>
+    </component>
   </template>
-
-  <div
-    v-else
-    class="vp-grid content-list"
-    :class="[`content-list--${section ?? 'all'}`, { 'vp-grid-compact': compact }]"
-  >
-    <Card
-      v-for="item in filtered"
-      :key="item.url"
-      :title="item.title"
-      :href="item.url"
-      :badge="badgeFor(item)"
-      :date="item.date"
-      :tags="tagsFor(item)"
-      :repo="item.repo"
-    >
-      {{ item.description }}
-    </Card>
-  </div>
 </template>

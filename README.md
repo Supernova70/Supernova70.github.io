@@ -31,7 +31,7 @@ Reusable starting points live outside the published docs tree:
 platform (`htb`, `tryhackme`, …) and difficulty (`very-easy` | `easy` | `medium` | `hard`),
 plus 1–3 technique tags (e.g. `sqli`, `ftp-anon`, `rsync`, `mongodb`, `port-forward`).
 
-The landing-page category boxes are edited in `docs/.vitepress/data/homeCards.ts`.
+The homepage feed automatically lists dated posts from the four sections, newest first. Edit the intro and filter labels in `docs/.vitepress/theme/components/Home.vue`. Set `listing: false` in frontmatter to omit a page from listings.
 
 ## Deploy
 

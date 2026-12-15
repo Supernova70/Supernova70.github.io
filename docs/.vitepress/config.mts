@@ -15,6 +15,7 @@ export default defineConfig({
   title: 'Supernova70',
   description: 'Practical notes on reverse engineering, self-hosting, Linux, and security labs.',
   lang: 'en-US',
+  appearance: 'dark',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
@@ -52,9 +53,9 @@ export default defineConfig({
     logo: '/logo.svg',
 
     nav: [
-      { text: 'Guides', link: '/guides/' },
-      { text: 'Writeups', link: '/writeups/' },
       { text: 'Projects', link: '/projects/' },
+      { text: 'Writeups', link: '/writeups/' },
+      { text: 'Guides', link: '/guides/' },
       { text: 'Blog', link: '/blog/' },
       { text: 'About', link: '/about' },
     ],
@@ -84,7 +85,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Security research, self-hosting, and reverse engineering notes',
+      message: '<a href="/rss.xml">RSS feed</a> · <a href="https://github.com/Supernova70">GitHub</a>',
       copyright: `© ${new Date().getFullYear()} Supernova70`,
     },
 

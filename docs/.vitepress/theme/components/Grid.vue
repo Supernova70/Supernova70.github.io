@@ -1,3 +1,3 @@
 <template>
-  <div class="vp-grid"><slot /></div>
+  <div class="content-list"><slot /></div>
 </template>
