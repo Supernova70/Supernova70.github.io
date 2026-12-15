@@ -18,7 +18,6 @@ export default defineConfig({
   appearance: 'dark',
   base: '/',
   cleanUrls: true,
-  lastUpdated: true,
   srcExclude: ['**/_*.md'],
   sitemap: { hostname: siteUrl },
 
@@ -62,11 +61,6 @@ export default defineConfig({
 
     sidebar: buildSidebar(),
     outline: { level: [2, 3], label: 'On this page' },
-
-    lastUpdated: {
-      text: 'Last updated',
-      formatOptions: { dateStyle: 'medium' },
-    },
 
     docFooter: {
       prev: '← Previous',

@@ -14,7 +14,6 @@ export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      // Renders date + tag pills immediately before page content on doc pages
       'doc-before': () => h(PageMeta),
     })
   },

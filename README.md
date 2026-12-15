@@ -18,8 +18,9 @@ All content lives in `docs/` as plain markdown:
 - Blog → `docs/blog/`
 - Projects → `docs/projects/`
 
-**To add a page:** create a dated `.md` file in the right folder. Section listings,
-the homepage's latest entries, and section sidebars are generated from frontmatter.
+**To add a page:** create a dated `.md` file in the right folder. Section listings
+and sidebars are generated from frontmatter. Dates are used for sorting and RSS,
+but aren't displayed on the site.
 Set `draft: true` or `listing: false` when a page should not appear in listings.
 
 Reusable starting points live outside the published docs tree:
@@ -31,7 +32,7 @@ Reusable starting points live outside the published docs tree:
 platform (`htb`, `tryhackme`, …) and difficulty (`very-easy` | `easy` | `medium` | `hard`),
 plus 1–3 technique tags (e.g. `sqli`, `ftp-anon`, `rsync`, `mongodb`, `port-forward`).
 
-The homepage feed automatically lists dated posts from the four sections, newest first. Edit the intro and filter labels in `docs/.vitepress/theme/components/Home.vue`. Set `listing: false` in frontmatter to omit a page from listings.
+Change the homepage spotlight in `docs/index.md` under `featured`. Remove the block for an intro-only homepage.
 
 ## Deploy
 

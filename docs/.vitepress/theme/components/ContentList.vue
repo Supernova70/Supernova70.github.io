@@ -91,7 +91,6 @@ function tagsFor(item: ContentItem): string[] {
           :href="item.url"
           :grouped="grouped"
           :badge="badgeFor(item)"
-          :date="item.date"
           :tags="tagsFor(item)"
           :repo="item.repo"
         >

@@ -1,31 +1,20 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { withBase } from 'vitepress'
 
-const props = defineProps<{
+defineProps<{
   title: string
   href: string
   badge?: string
-  date?: string
   tags?: string[]
   repo?: string
   grouped?: boolean
 }>()
 
-const formattedDate = computed(() => {
-  if (!props.date) return null
-  const date = new Date(props.date)
-  if (Number.isNaN(date.getTime())) return props.date
-  return date.toLocaleDateString('en-US', {
-    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-  })
-})
 </script>
 
 <template>
   <article class="vp-card">
-    <div v-if="formattedDate || badge" class="vp-card-meta">
-      <time v-if="formattedDate" :datetime="date">{{ formattedDate }}</time>
+    <div v-if="badge" class="vp-card-meta">
       <span v-if="badge" class="vp-card-badge">{{ badge }}</span>
     </div>
     <div class="vp-card-inner">

@@ -66,7 +66,6 @@
 }
 
 .page-meta { margin-bottom: 1.25rem; }
-.page-meta time { color: var(--vp-c-brand-1); }
 .topic-label::before { content: '#'; color: var(--vp-c-brand-1); }
 
 .page-meta .repo-link,
