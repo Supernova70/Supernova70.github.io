@@ -1,13 +1,13 @@
 ---
 title: About
-description: Supernova70 — cybersecurity student focused on reverse engineering, Linux, and CTFs.
+description: Reverse engineering, Android development, Linux home labs, and security writeups by Supernova70.
 ---
 
 # About
 
-I'm a cybersecurity student who likes the parts of computing where systems stop being black boxes — reverse engineering, Linux internals, self-hosting, and security tooling that explains what it's doing.
+I wanted Google Maps directions on my motorcycle’s dashboard. That meant figuring out how the bike talks to a phone over Bluetooth. The experiment became [RideX](/projects/hero-rideguide-re), an Android app that also plans routes and records rides.
 
-This site is where I keep build notes, writeups, and project logs. Some are polished, some are raw field notes — the goal is the same either way: make the next investigation easier to pick up again.
+I also run a [home server](/projects/home-server) and keep [security lab writeups](/writeups/). I write down what went wrong as well as what worked, like [the wrong turn I took decoding the bike’s navigation data](/blog/reverse-engineering-ble).
 
 ## Focus areas
 
